@@ -1,0 +1,40 @@
+{
+  "vehicles": [
+    {
+      "recallId": "RCL-2026-00412",
+      "campaignCode": "CAMP-AIR-INFLATOR-2026",
+      "issuingAuthority": "NHTSA",
+      "defectDescription": "Airbag inflator defect — potential metal fragmentation on deployment.",
+      "affectedModelCodes": ["SEDANX"],
+      "affectedModelYears": [2022],
+      "safetyRiskLevel": "HIGH",
+      "vin": "2022SEDANX0000001",
+      "ownerEmail": "owner1@example.com",
+      "ownerPhone": "+15551002001"
+    },
+    {
+      "recallId": "RCL-2026-00412",
+      "campaignCode": "CAMP-AIR-INFLATOR-2026",
+      "issuingAuthority": "NHTSA",
+      "defectDescription": "Airbag inflator defect — potential metal fragmentation on deployment.",
+      "affectedModelCodes": ["SUVPRO"],
+      "affectedModelYears": [2023],
+      "safetyRiskLevel": "HIGH",
+      "vin": "2023SUVPRO0000002",
+      "ownerEmail": "owner2@example.com",
+      "ownerPhone": "+15551003002"
+    },
+    {
+      "recallId": "RCL-2026-00412",
+      "campaignCode": "CAMP-AIR-INFLATOR-2026",
+      "issuingAuthority": "NHTSA",
+      "defectDescription": "Airbag inflator defect — potential metal fragmentation on deployment.",
+      "affectedModelCodes": ["SEDANX"],
+      "affectedModelYears": [2024],
+      "safetyRiskLevel": "HIGH",
+      "vin": "2024SEDANX0000003",
+      "ownerEmail": "owner3@example.com",
+      "ownerPhone": "+15551004003"
+    }
+  ]
+}

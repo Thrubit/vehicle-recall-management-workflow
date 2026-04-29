@@ -1,0 +1,13 @@
+{
+  "recallId": "RCL-2026-00389",
+  "campaignCode": "CAMP-BRAKE-CYL-2026",
+  "issuingAuthority": "NHTSA",
+  "defectDescription": "Brake master cylinder seal may degrade prematurely under high thermal load, leading to gradual brake fluid loss and reduced stopping ability.",
+  "affectedModelCodes": ["COMPACTGT"],
+  "affectedModelYears": [2021, 2022],
+  "safetyRiskLevel": "CRITICAL",
+  "recallInitiatedDate": "2026-03-28",
+  "escalationReason": "Initial parts order was rejected by supplier due to part number discontinuation. Escalating for emergency procurement.",
+  "previousAttemptRef": "PT-CAMPBRAKECYL-1714209600000",
+  "escalatedAt": "2026-04-20T09:15:00Z"
+}

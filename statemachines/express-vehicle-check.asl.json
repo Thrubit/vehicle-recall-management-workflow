@@ -1,0 +1,123 @@
+{
+  "Comment": "Express vehicle recall check — fast path to verify whether a single VIN is subject to an active recall and immediately schedule a dealership inspection if affected. Covers Pass, Task, Choice, Wait, Succeed, and Fail states.",
+  "StartAt": "SetCheckMeta",
+  "States": {
+
+    "SetCheckMeta": {
+      "Type": "Pass",
+      "Parameters": {
+        "checkId.$": "$$.Execution.Name",
+        "channel": "EXPRESS_VIN_CHECK",
+        "recall.$": "$"
+      },
+      "Next": "IdentifyAffectedVehicles"
+    },
+
+    "IdentifyAffectedVehicles": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${IdentifyAffectedVehiclesFunctionArn}",
+        "Payload.$": "$.recall"
+      },
+      "ResultPath": "$.vehicles",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "CheckFailed"
+        }
+      ],
+      "Next": "IsVehicleAffected"
+    },
+
+    "IsVehicleAffected": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.vehicles.Payload.hasAffectedVehicles",
+          "BooleanEquals": true,
+          "Next": "ScheduleInspection"
+        }
+      ],
+      "Default": "VehicleNotAffected"
+    },
+
+    "ScheduleInspection": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${ScheduleInspectionFunctionArn}",
+        "Payload": {
+          "recall.$": "$.recall",
+          "vehicles.$": "$.vehicles.Payload"
+        }
+      },
+      "ResultPath": "$.inspection",
+      "Retry": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "CheckFailed"
+        }
+      ],
+      "Next": "AppointmentConfirmationDelay"
+    },
+
+    "AppointmentConfirmationDelay": {
+      "Type": "Wait",
+      "Comment": "Brief pause to allow dealership appointment confirmation to propagate to scheduling systems.",
+      "Seconds": 2,
+      "Next": "IsInspectionScheduled"
+    },
+
+    "IsInspectionScheduled": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.inspection.Payload.status",
+          "StringEquals": "INSPECTION_SCHEDULED",
+          "Next": "InspectionConfirmed"
+        }
+      ],
+      "Default": "CheckFailed"
+    },
+
+    "InspectionConfirmed": {
+      "Type": "Succeed"
+    },
+
+    "VehicleNotAffected": {
+      "Type": "Fail",
+      "Error": "VehicleNotAffected",
+      "Cause": "The specified VIN is not subject to this recall campaign"
+    },
+
+    "CheckFailed": {
+      "Type": "Fail",
+      "Error": "CheckFailed",
+      "Cause": "Express vehicle recall check encountered an unexpected error"
+    }
+
+  }
+}

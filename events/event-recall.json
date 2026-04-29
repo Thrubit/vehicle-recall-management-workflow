@@ -1,0 +1,12 @@
+{
+  "recallId": "RCL-2026-00412",
+  "campaignCode": "CAMP-AIR-INFLATOR-2026",
+  "issuingAuthority": "NHTSA",
+  "defectDescription": "Driver-side airbag inflator may rupture upon deployment due to a manufacturing defect in the propellant wafer, potentially causing metal fragmentation and injury to vehicle occupants.",
+  "affectedModelCodes": ["SEDANX", "SUVPRO"],
+  "affectedModelYears": [2022, 2023, 2024],
+  "safetyRiskLevel": "HIGH",
+  "recallInitiatedDate": "2026-04-15",
+  "estimatedVehiclesAffected": 74800,
+  "remedyDescription": "Dealers will replace the airbag inflator assembly free of charge. Owners are advised not to use passenger-side seating until the repair is completed."
+}

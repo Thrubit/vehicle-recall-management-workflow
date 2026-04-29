@@ -1,0 +1,88 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Thrubit Vehicle Recall Management Workflow Sample
+
+Resources:
+  ValidateRecallFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: validate-recall.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  IdentifyAffectedVehiclesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: identify-affected-vehicles.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  NotifyOwnerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: notify-owner.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  ScheduleInspectionFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: schedule-inspection.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  OrderReplacementPartsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: order-replacement-parts.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  RecordComplianceFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: record-compliance.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  CloseRecallCaseFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: close-recall-case.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  VehicleRecallPipeline:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: VehicleRecallPipeline
+      Description: This workflow models a complete end-to-end vehicle recall management pipeline using AWS Step Functions. It validates the recall notice, identifies affected vehicles, notifies registered owners, schedules dealership inspections, orders replacement parts, records regulatory compliance, and closes the recall case.
+      DefinitionUri: statemachines/vehicle-recall-pipeline.asl.json
+
+  BulkRecallProcessing:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: BulkRecallProcessing
+      Description: This workflow processes a batch of affected vehicles concurrently using a Map state with a maximum concurrency of 3. For each vehicle, owner notification and parts ordering are run simultaneously in a Parallel state before scheduling the inspection appointment.
+      DefinitionUri: statemachines/bulk-recall-processing.asl.json
+
+  RecallEscalation:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: RecallEscalation
+      Description: This workflow handles escalation of a recall case where an initial inspection or parts order has failed. It re-validates the recall, enforces a brief processing Wait, then re-runs owner notification and parts ordering in parallel before re-scheduling inspection or closing the case with an escalation flag.
+      DefinitionUri: statemachines/recall-escalation.asl.json
+
+  ExpressVehicleCheck:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: ExpressVehicleCheck
+      Description: This workflow provides a fast recall eligibility check for a single VIN. It identifies whether the vehicle is affected, and if so immediately schedules a dealership inspection, applying a brief Wait to allow appointment confirmation to propagate before completing with a Succeed or Fail terminal state.
+      DefinitionUri: statemachines/express-vehicle-check.asl.json

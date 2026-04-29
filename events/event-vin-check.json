@@ -1,0 +1,11 @@
+{
+  "recallId": "RCL-2026-00501",
+  "campaignCode": "CAMP-FUEL-PUMP-2026",
+  "issuingAuthority": "NHTSA",
+  "defectDescription": "Fuel pump impeller may crack under low-temperature conditions causing engine stall.",
+  "affectedModelCodes": ["TRUCKPRO"],
+  "affectedModelYears": [2023],
+  "safetyRiskLevel": "CRITICAL",
+  "vin": "2023TRUCKPRO000001",
+  "ownerEmail": "fleet.manager@example.com"
+}
